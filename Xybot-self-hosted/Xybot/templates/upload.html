@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Upload a template — Xybot{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">SHARE WHAT YOU'VE BUILT</div><h1>Upload a template</h1><p>Source code and setup instructions are required. A ZIP download is optional.</p></div>
+<form method="post" enctype="multipart/form-data" class="form-layout" id="uploadForm">
+  <section class="panel form-panel">
+    <h2>Template information</h2>
+    <label>Template name<input name="title" required maxlength="90" value="{{ form.get('title','') }}" placeholder="e.g. Multipurpose Moderation Bot"></label>
+    <label>Description<textarea name="description" required maxlength="1500" rows="4" placeholder="What does your bot do?">{{ form.get('description','') }}</textarea></label>
+    <div class="form-row">
+      <label>Category<select name="category" required><option value="">Choose a category</option>{% for c in categories %}<option {% if form.get('category')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>Language / library<input name="language" required maxlength="40" placeholder="Python · discord.py"></label>
+    </div>
+    <label>Installation instructions<textarea name="instructions" required rows="7" maxlength="8000" placeholder="1. Install Python&#10;2. Install dependencies&#10;3. Configure your environment variables&#10;4. Run the bot"></textarea></label>
+  </section>
+
+  <section class="panel form-panel">
+    <div class="panel-heading"><div><h2>Source code <span class="required">*</span></h2><p class="muted">At least one source file is mandatory.</p></div><button type="button" class="btn btn-outline btn-small" id="addCodeFile">+ Add file</button></div>
+    <div id="codeFiles">
+      <div class="source-file-entry">
+        <label>File path<input name="file_path[]" required placeholder="main.py"></label>
+        <label>File contents<textarea name="file_content[]" required rows="12" spellcheck="false" placeholder="Paste the complete contents of this file here…"></textarea></label>
+        <button type="button" class="remove-file text-link">Remove file</button>
+      </div>
+    </div>
+    <p class="form-help">Supported source formats include .py, .js, .ts, .json, .md, .txt, .yml, .html and .css. Do not include tokens, passwords or API keys.</p>
+  </section>
+
+  <section class="panel form-panel">
+    <h2>Optional ZIP download</h2>
+    <p class="muted">Members can download this ZIP after your template is approved. Your source code remains visible on the template page either way.</p>
+    <label class="file-drop"> <span class="file-drop-icon">＋</span><strong>Choose a ZIP file</strong><span>Optional · ZIP only · maximum 20 MB</span><input type="file" name="zip_file" accept=".zip,application/zip" id="zipInput"></label>
+    <div id="zipName" class="form-help">No ZIP selected.</div>
+  </section>
+  <div class="submit-row"><p>Submitting sends your template to the staff review queue. It won't be public until approved.</p><button class="btn btn-primary">Submit for review →</button></div>
+</form>
+{% endblock %}

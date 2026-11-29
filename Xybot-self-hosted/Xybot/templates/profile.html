@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} — Xybot{% endblock %}
+{% block content %}
+<section class="profile-header">
+  <div class="profile-avatar">{{ profile_user.username[:1]|upper }}</div>
+  <div class="profile-info"><h1>{{ profile_user.username }}</h1><div class="badge-row">
+    {% if profile_user.role == 'owner' %}<span class="role-badge owner">Owner</span>{% endif %}
+    {% if profile_user.role == 'admin' %}<span class="role-badge admin">Administrator</span>{% endif %}
+    {% if profile_user.role == 'staff' %}<span class="role-badge staff">Staff</span>{% endif %}
+    {% if profile_user.role == 'Dax' %}<span class="role-badge Dax">Dax</span>{% endif %}
+    {% for b in badges %}<span class="role-badge {{ b }}">{{ badge_labels.get(b,b|title) }}</span>{% endfor %}
+  </div><p>{{ profile_user.bio or 'This member has not added a bio yet.' }}</p><span class="muted">Joined {{ profile_user.created_at }} · {{ post_count }} forum discussions</span></div>
+  {% if current_user and current_user.id == profile_user.id %}<a class="btn btn-outline" href="{{ url_for('settings') }}">Edit profile</a>{% endif %}
+</section>
+<section class="section"><div class="section-heading"><h2>Published templates</h2><span class="muted">{{ templates|length }} templates</span></div>
+{% if templates %}<div class="template-grid">{% for t in templates %}{% include "_template_card.html" %}{% endfor %}</div>{% else %}<p class="muted">No published templates yet.</p>{% endif %}</section>
+{% endblock %}

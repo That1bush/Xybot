@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> THE DISCORD BOT DEVELOPER COMMUNITY</div>
+    <h1>Build. Share.<br><span>Discover.</span></h1>
+    <p>Find Discord bot templates, explore source code, share your projects and learn with other developers.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('explore') }}">Explore templates <span>→</span></a>
+      {% if current_user %}<a class="btn btn-outline" href="{{ url_for('upload') }}">Upload a template</a>
+      {% else %}<a class="btn btn-outline" href="{{ url_for('register') }}">Join the community</a>{% endif %}
+    </div>
+    <div class="hero-note"><span>✓</span> Free to use · Source code always included · Community reviewed</div>
+  </div>
+  <div class="hero-art">
+    <div class="code-window">
+      <div class="window-top"><span></span><span></span><span></span><label>main.py</label></div>
+      <pre><code><i>import</i> discord
+<i>from</i> discord.ext <i>import</i> commands
+
+bot = commands.Bot(
+    command_prefix="!",
+    intents=discord.Intents.all()
+)
+
+@bot.event
+<i>async def</i> on_ready():
+    print("Xybot template online!")
+
+bot.run(TOKEN)</code></pre>
+      <div class="code-status"><span class="status-dot"></span> Example source preview</div>
+    </div>
+    <div class="floating-chip chip-one">⌘ Copyable source</div>
+    <div class="floating-chip chip-two">✦ Staff reviewed</div>
+  </div>
+</section>
+
+<section class="stats-row">
+  <div><strong>100% free</strong><span>No subscriptions or paywalls</span></div>
+  <div><strong>Source included</strong><span>Every template has readable code</span></div>
+  <div><strong>Community first</strong><span>Share, learn and collaborate</span></div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">POPULAR WITH THE COMMUNITY</div><h2>Featured templates</h2></div><a class="text-link" href="{{ url_for('explore', sort='popular') }}">View all →</a></div>
+  {% if featured %}<div class="template-grid">{% for t in featured %}{% include "_template_card.html" %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><div class="empty-icon">⌘</div><h3>Be the first to share</h3><p>Approved templates will appear here.</p><a class="btn btn-primary" href="{{ url_for('upload') if current_user else url_for('register') }}">Get started</a></div>{% endif %}
+</section>
+
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">FRESH OFF THE REVIEW QUEUE</div><h2>Recently published</h2></div><a class="text-link" href="{{ url_for('explore') }}">Explore all →</a></div>
+  {% if latest %}<div class="template-grid">{% for t in latest %}{% include "_template_card.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">New approved templates will show up here.</p>{% endif %}
+</section>
+
+<section class="community-banner">
+  <div><div class="eyebrow">MORE THAN A TEMPLATE LIBRARY</div><h2>Build better bots, together.</h2><p>Ask questions, share what you're building and learn from the community forum.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('forum') }}">Visit the forum →</a>
+</section>
+{% endblock %}

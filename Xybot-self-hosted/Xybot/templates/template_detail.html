@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ template.title }} — Xybot{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{{ url_for('explore') }}">Templates</a><span>/</span>{{ template.title }}</div>
+<section class="detail-head">
+  <div class="template-symbol big">{{ template.title[:1]|upper }}</div>
+  <div class="detail-title"><div class="eyebrow">{{ template.category }} · {{ template.language }}</div><h1>{{ template.title }}</h1><p>Created by <a href="{{ url_for('profile', username=template.username) }}">{{ template.username }}</a> · Updated {{ template.updated_at }}</p></div>
+  <div class="detail-actions">
+    {% if current_user %}
+      <form method="post" action="{{ url_for('favourite', template_id=template.id) }}"><button class="btn btn-outline">{{ '♥ Saved' if favourited else '♡ Save' }}</button></form>
+      {% if template.zip_disk_name %}<a class="btn btn-primary" href="{{ url_for('download_zip', template_id=template.id) }}">↓ Download ZIP</a>{% endif %}
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Sign in to download</a>
+    {% endif %}
+  </div>
+</section>
+{% if template.status != 'approved' %}<div class="notice notice-warning">This template is {{ template.status|replace('_',' ') }} and is only visible to its creator and staff.</div>{% endif %}
+<div class="detail-layout">
+  <div class="detail-main">
+    <section class="panel"><div class="panel-heading"><h2>About this template</h2><span class="pill">{{ template.status|replace('_',' ')|title }}</span></div><p class="long-text">{{ template.description }}</p><div class="feature-line"><span>↓ {{ template.downloads }} downloads</span><span>{{ code_files|length }} source files</span><span>{{ template.language }}</span></div></section>
+    <section class="panel">
+      <div class="panel-heading"><div><div class="eyebrow">SOURCE CODE</div><h2>Browse files</h2></div><button class="btn btn-outline btn-small" id="copyAll">Copy all files</button></div>
+      <div class="code-browser">
+        <aside class="file-list">{% for f in code_files %}<button class="file-button {% if loop.first %}active{% endif %}" data-file="code-{{ loop.index0 }}">▤ {{ f.file_path }}</button>{% endfor %}</aside>
+        <div class="code-content">
+          {% for f in code_files %}
+          <div class="code-pane {% if not loop.first %}hidden{% endif %}" id="code-{{ loop.index0 }}">
+            <div class="code-pane-top"><span>{{ f.file_path }}</span><button class="copy-button" data-copy-target="source-{{ loop.index0 }}">Copy file</button></div>
+            <pre><code id="source-{{ loop.index0 }}">{{ f.content }}</code></pre>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="copy-hint">Source code is always available to browse. Sign in is required for ZIP downloads.</div>
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>Installation instructions</h2></div><div class="long-text">{{ template.instructions }}</div></section>
+    <section class="panel"><div class="panel-heading"><h2>Community reviews</h2>{% if average %}<span class="rating">★ {{ '%.1f'|format(average) }}/5</span>{% endif %}</div>
+      {% if current_user %}
+      <form method="post" action="{{ url_for('review', template_id=template.id) }}" class="review-form"><select name="rating"><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Good</option><option value="3">★★★ — Okay</option><option value="2">★★ — Poor</option><option value="1">★ — Bad</option></select><textarea name="body" placeholder="Share your experience…" required maxlength="1000"></textarea><button class="btn btn-primary btn-small">Post review</button></form>
+      {% else %}<p class="muted">Sign in to leave a review.</p>{% endif %}
+      {% for r in reviews %}<div class="review-item"><strong>{{ r.username }}</strong><span class="rating">{{ '★' * r.rating }}</span><p>{{ r.body }}</p><small>{{ r.created_at }}</small></div>{% else %}<p class="muted">No reviews yet.</p>{% endfor %}
+    </section>
+  </div>
+  <aside class="detail-side"><div class="panel"><h3>Template details</h3><div class="side-row"><span>Language</span><strong>{{ template.language }}</strong></div><div class="side-row"><span>Category</span><strong>{{ template.category }}</strong></div><div class="side-row"><span>Source code</span><strong>Included</strong></div><div class="side-row"><span>ZIP download</span><strong>{{ 'Available' if template.zip_disk_name else 'Not provided' }}</strong></div><div class="side-row"><span>Published</span><strong>{{ template.created_at }}</strong></div></div><div class="panel safety-panel"><h3>Use code carefully</h3><p>Templates are community-submitted. Review code before running it and never paste your bot token into public files.</p></div></aside>
+</div>
+{% endblock %}

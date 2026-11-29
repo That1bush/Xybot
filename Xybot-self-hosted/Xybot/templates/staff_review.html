@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Review {{ template.title }} — Xybot{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{{ url_for('staff') }}">Staff panel</a><span>/</span>Review submission</div>
+<div class="page-heading"><div class="eyebrow">SUBMISSION REVIEW</div><h1>{{ template.title }}</h1><p>Submitted by {{ template.username }} · {{ template.category }} · {{ template.language }}</p></div>
+<section class="panel"><h2>Description</h2><p class="long-text">{{ template.description }}</p><h2>Instructions</h2><p class="long-text">{{ template.instructions }}</p><h2>Submitted source files</h2>
+{% for f in code_files %}<details class="review-code"><summary>{{ f.file_path }}</summary><pre><code>{{ f.content }}</code></pre></details>{% endfor %}
+<div class="notice notice-warning">Review source code and any attached ZIP carefully. Do not approve secrets, credential theft, malware or suspicious behaviour. Approval is not a guarantee that code is safe.</div>
+<form method="post" class="review-decision"><label>Review note (shown to creator)<textarea name="review_note" rows="3" maxlength="1000" placeholder="Explain your decision or requested changes…">{{ template.review_note }}</textarea></label><div class="decision-buttons"><button class="btn btn-primary" name="action" value="approved">Approve & publish</button><button class="btn btn-outline" name="action" value="changes_requested">Request changes</button><button class="btn btn-danger" name="action" value="rejected">Reject</button></div></form>
+</section>
+{% endblock %}

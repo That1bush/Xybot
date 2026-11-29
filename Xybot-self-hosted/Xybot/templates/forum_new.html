@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}New discussion — Xybot{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">COMMUNITY FORUM</div><h1>Start a discussion</h1></div>
+<form method="post" class="panel narrow-form">
+  <label>Discussion title<input name="title" required maxlength="120" placeholder="What would you like to discuss?"></label>
+  <label>Category<select name="category" required>{% for c in categories %}{% if c != 'Announcements' or is_staff() %}<option>{{ c }}</option>{% endif %}{% endfor %}</select></label>
+  <label>Message<textarea name="body" required maxlength="8000" rows="10" placeholder="Write your post…"></textarea></label>
+  <button class="btn btn-primary">Publish discussion</button>
+</form>
+{% endblock %}

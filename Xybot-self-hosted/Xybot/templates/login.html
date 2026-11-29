@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Log in — Xybot{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="auth-logo">X</div><div class="eyebrow">WELCOME BACK</div><h1>Log in to Xybot</h1><p>Pick up where you left off.</p><form method="post"><label>Username or email<input name="identity" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn btn-primary full-width">Log in</button></form><div class="auth-bottom">New to Xybot? <a href="{{ url_for('register') }}">Create an account</a></div></div></div>
+{% endblock %}

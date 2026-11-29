@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Create account — Xybot{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="auth-logo">X</div><div class="eyebrow">JOIN THE COMMUNITY</div><h1>Create your account</h1><p>Browse, download, share and connect.</p><form method="post"><label>Username<input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username"><small>3–24 letters, numbers or underscores.</small></label><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Password<input type="password" name="password" required minlength="10" autocomplete="new-password"><small>At least 10 characters.</small></label><button class="btn btn-primary full-width">Create account</button></form><div class="auth-bottom">Already have an account? <a href="{{ url_for('login') }}">Log in</a></div></div></div>
+{% endblock %}

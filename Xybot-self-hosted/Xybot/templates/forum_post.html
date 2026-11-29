@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — Xybot Forum{% endblock %}
+{% block content %}
+<div class="breadcrumbs"><a href="{{ url_for('forum') }}">Forum</a><span>/</span>{{ post.category }}</div>
+<article class="panel forum-full-post"><span class="pill">{{ post.category }}</span><h1>{{ post.title }}</h1><div class="muted">Posted by <a href="{{ url_for('profile', username=post.username) }}">{{ post.username }}</a> · {{ post.created_at }}</div><div class="long-text post-body">{{ post.body }}</div></article>
+<section class="panel replies-panel"><div class="panel-heading"><h2>Replies</h2><span class="pill">{{ replies|length }}</span></div>
+{% for r in replies %}<div class="reply"><div class="topic-avatar">{{ r.username[:1]|upper }}</div><div><strong><a href="{{ url_for('profile', username=r.username) }}">{{ r.username }}</a></strong><small>{{ r.created_at }}</small><p>{{ r.body }}</p></div></div>{% else %}<p class="muted">No replies yet. Start the conversation.</p>{% endfor %}
+{% if current_user %}<form method="post" class="reply-form"><textarea name="body" required maxlength="5000" rows="4" placeholder="Write a reply…"></textarea><button class="btn btn-primary">Post reply</button></form>{% else %}<p class="muted">Sign in to reply.</p>{% endif %}
+</section>
+{% endblock %}

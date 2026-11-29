@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Explore templates — Xybot{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">THE TEMPLATE LIBRARY</div><h1>Explore templates</h1><p>Find a starting point for your next Discord bot.</p></div>
+<form class="filter-bar" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search templates, languages or keywords…">
+  <select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select name="language"><option value="">All languages</option>{% for l in languages %}<option value="{{ l }}" {% if language==l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="sort"><option value="newest" {% if sort=='newest' %}selected{% endif %}>Newest</option><option value="popular" {% if sort=='popular' %}selected{% endif %}>Most downloaded</option><option value="updated" {% if sort=='updated' %}selected{% endif %}>Recently updated</option><option value="name" {% if sort=='name' %}selected{% endif %}>Name</option></select>
+  <button class="btn btn-primary">Search</button>
+</form>
+<div class="result-line">{{ templates|length }} template{% if templates|length != 1 %}s{% endif %} found</div>
+{% if templates %}<div class="template-grid">{% for t in templates %}{% include "_template_card.html" %}{% endfor %}</div>
+{% else %}<div class="empty-state"><div class="empty-icon">⌕</div><h3>No templates found</h3><p>Try a different search or category.</p><a class="text-link" href="{{ url_for('explore') }}">Clear filters</a></div>{% endif %}
+{% endblock %}

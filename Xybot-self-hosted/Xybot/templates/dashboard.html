@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Xybot{% endblock %}
+{% block content %}
+<div class="page-heading split-heading"><div><div class="eyebrow">YOUR CREATOR SPACE</div><h1>Dashboard</h1><p>Manage your templates and check their review status.</p></div><a class="btn btn-primary" href="{{ url_for('upload') }}">＋ Upload template</a></div>
+<div class="panel">
+  <div class="panel-heading"><h2>Your templates</h2><span class="pill">{{ templates|length }} total</span></div>
+  {% for t in templates %}
+  <div class="dashboard-item"><div class="template-symbol">{{ t.title[:1]|upper }}</div><div class="dashboard-item-main"><strong><a href="{{ url_for('template_detail', template_id=t.id) }}">{{ t.title }}</a></strong><span>{{ t.category }} · {{ t.language }} · {{ t.created_at }}</span>{% if t.review_note %}<small>Staff note: {{ t.review_note }}</small>{% endif %}</div><span class="status status-{{ t.status }}">{{ t.status|replace('_',' ')|title }}</span></div>
+  {% else %}<div class="empty-state compact"><h3>No uploads yet</h3><p>Your submitted templates will appear here.</p></div>{% endfor %}
+</div>
+{% endblock %}

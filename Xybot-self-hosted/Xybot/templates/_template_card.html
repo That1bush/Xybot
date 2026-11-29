@@ -1,0 +1,7 @@
+<article class="template-card">
+  <div class="card-top"><div class="template-symbol">{{ t.title[:1]|upper }}</div><span class="pill">{{ t.category }}</span></div>
+  <h3><a href="{{ url_for('template_detail', template_id=t.id) }}">{{ t.title }}</a></h3>
+  <p>{{ t.description[:125] }}{% if t.description|length > 125 %}…{% endif %}</p>
+  <div class="card-meta"><span>{{ t.language }}</span><span>↓ {{ t.downloads }}</span></div>
+  <div class="card-bottom"><span>by <a href="{{ url_for('profile', username=t.username) }}">{{ t.username }}</a></span><a class="arrow-link" href="{{ url_for('template_detail', template_id=t.id) }}">View template →</a></div>
+</article>

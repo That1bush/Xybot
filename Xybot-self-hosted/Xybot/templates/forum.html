@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Community forum — Xybot{% endblock %}
+{% block content %}
+<div class="page-heading split-heading"><div><div class="eyebrow">THE COMMUNITY</div><h1>Forum</h1><p>Ask questions, share projects and talk bot development.</p></div>{% if current_user %}<a class="btn btn-primary" href="{{ url_for('forum_new') }}">＋ New discussion</a>{% else %}<a class="btn btn-primary" href="{{ url_for('login') }}">Sign in to post</a>{% endif %}</div>
+<div class="forum-layout"><aside class="panel forum-categories"><h3>Categories</h3>{% for c in categories %}<div class="category-row"><span class="category-dot"></span>{{ c }}</div>{% endfor %}</aside>
+<section class="panel forum-list"><div class="panel-heading"><h2>Recent discussions</h2><span class="pill">{{ posts|length }} topics</span></div>
+{% for p in posts %}<article class="forum-topic"><div class="topic-avatar">{{ p.username[:1]|upper }}</div><div class="topic-main"><a href="{{ url_for('forum_post', post_id=p.id) }}"><strong>{{ p.title }}</strong></a><div><span class="pill">{{ p.category }}</span><span>by <a href="{{ url_for('profile', username=p.username) }}">{{ p.username }}</a> · {{ p.created_at }}</span></div></div><div class="topic-replies">↩ {{ p.replies }}</div></article>
+{% else %}<div class="empty-state compact"><h3>It's quiet in here</h3><p>Start the first community discussion.</p></div>{% endfor %}
+</section></div>
+{% endblock %}
